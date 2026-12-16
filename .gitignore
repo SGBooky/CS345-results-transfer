@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.ruff_cache/
+
+# Data (large; download / preprocess locally)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.jsonl
+*.jsonl.gz
+
+# Trained model dirs (weights, optimizers, HF checkpoints, joblib)
+models/*
+!models/.gitkeep
+
+# Weight / checkpoint binary formats (belt-and-suspenders)
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.joblib
+*.onnx
+*.h5
+*.pkl
+*.pickle
+
+# Native / torch libs if ever outside .venv
+*.dll
+*.so
+*.dylib
+
+# Hugging Face / caches
+.cache/
+**/huggingface/
+**/transformers/cache/
+
+# Scratch / temp outputs (keep small metrics & figures trackable)
+outputs/_tmp*/
+outputs/_tmp_*
+
+# Environment secrets
+.env
+.hf_token
+*.key

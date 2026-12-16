@@ -1,0 +1,76 @@
+{
+  "model": "distilbert-base-uncased",
+  "train_runtime_seconds": 337.84963330000755,
+  "trainer_metrics": {
+    "train_runtime": 4023.5076,
+    "train_samples_per_second": 272.7,
+    "train_steps_per_second": 8.522,
+    "total_flos": 3.882613685031208e+16,
+    "train_loss": 0.3020563252641773,
+    "epoch": 3.0
+  },
+  "test": {
+    "accuracy": 0.977229975064526,
+    "f1_macro": 0.9664841692061905,
+    "f1_weighted": 0.977287674566759,
+    "classification_report": {
+      "negative": {
+        "precision": 0.9409113670505759,
+        "recall": 0.9541945967905748,
+        "f1-score": 0.94750642932782,
+        "support": 9846.0
+      },
+      "positive": {
+        "precision": 0.9873786136064702,
+        "recall": 0.9835526315789473,
+        "f1-score": 0.9854619090845611,
+        "support": 35872.0
+      },
+      "accuracy": 0.977229975064526,
+      "macro avg": {
+        "precision": 0.9641449903285231,
+        "recall": 0.9688736141847611,
+        "f1-score": 0.9664841692061905,
+        "support": 45718.0
+      },
+      "weighted avg": {
+        "precision": 0.9773712530572481,
+        "recall": 0.977229975064526,
+        "f1-score": 0.977287674566759,
+        "support": 45718.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        9395,
+        451
+      ],
+      [
+        590,
+        35282
+      ]
+    ],
+    "inference_seconds": 34.024740971289354,
+    "inference_examples_per_sec": 1343.6693034218133,
+    "inference_ms_per_review": 0.7442307399993298,
+    "model_size_mb": 256.11005878448486,
+    "peak_gpu_memory_mb": 1583.82421875
+  },
+  "best_model_dir": "C:\\Users\\bbsch\\Desktop\\CS345-results-transfer\\models\\distilbert-base-uncased\\best",
+  "model_size_mb": 256.11005878448486,
+  "peak_gpu_memory_mb": 1583.82421875,
+  "n_train": 365737,
+  "n_val": 45717,
+  "n_test": 45718,
+  "hyperparameters": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 256,
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 2e-05,
+    "num_train_epochs": 3,
+    "fp16": true,
+    "seed": 42,
+    "num_labels": 2
+  }
+}

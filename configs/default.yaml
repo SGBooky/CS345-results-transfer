@@ -1,0 +1,69 @@
+# Default experiment settings matching the CS345 proposal (updated for binary).
+
+project_name: amazon_health_sentiment
+seed: 42
+
+data:
+  category: Health_and_Personal_Care
+  # Direct McAuley Lab mirror (jsonl.gz). HF datasets is an alternate path.
+  download_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Health_and_Personal_Care.jsonl.gz"
+  hf_dataset: "McAuley-Lab/Amazon-Reviews-2023"
+  hf_config: "raw_review_Health_and_Personal_Care"
+  raw_dir: data/raw
+  processed_dir: data/processed
+  raw_filename: Health_and_Personal_Care.jsonl.gz
+  # Proposal plan: validate on 5k, then train on ~50k (increase if feasible)
+  sample_size: 50000
+  pilot_size: 5000
+  # Binary labels: 1-2 -> 0 (neg), 4-5 -> 1 (pos); 3-star dropped
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  text_fields:
+    - title
+    - text
+
+baseline:
+  model_name: tfidf_logreg
+  max_features: 100000
+  # Used when --train-size is not passed; matches typical transformer subsample.
+  small_train_size: 40000
+  max_iter: 1000
+  class_weight: balanced
+  # Joint GridSearchCV over vectorizer + classifier (scoring=f1_macro).
+  cv_folds: 5
+  n_jobs: -1
+  param_grid:
+    tfidf__stop_words: [null, english]
+    tfidf__max_df: [0.9, 1.0]
+    tfidf__min_df: [2, 5]
+    tfidf__ngram_range:
+      - [1, 1]
+      - [1, 2]
+    clf__C: [0.1, 1.0, 3.0, 10.0]
+
+transformer:
+  # Required advanced model
+  model_name: roberta-base
+  # Optional extension
+  optional_model_name: distilbert-base-uncased
+  max_length: 256
+  # Proposal: micro-batch 8-16, grad accum 2-4, lr 1e-5 to 2e-5, 2-3 epochs
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 4
+  learning_rate: 0.00002
+  num_train_epochs: 3
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  fp16: true
+  logging_steps: 50
+  eval_strategy: epoch
+  save_strategy: epoch
+  load_best_model_at_end: true
+  metric_for_best_model: f1_macro
+
+paths:
+  models_dir: models
+  metrics_dir: outputs/metrics
+  figures_dir: outputs/figures

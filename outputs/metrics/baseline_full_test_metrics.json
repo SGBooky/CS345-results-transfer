@@ -1,0 +1,74 @@
+{
+  "model": "tfidf_logreg_full",
+  "tag": "full",
+  "tune": {
+    "best_params": {
+      "clf__C": 10.0,
+      "tfidf__max_df": 1.0,
+      "tfidf__min_df": 2,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ],
+      "tfidf__stop_words": null
+    },
+    "best_cv_f1_macro": 0.9434314034617797,
+    "cv_folds": 5,
+    "train_seconds": 23.99320880000596,
+    "n_candidates": 64
+  },
+  "test": {
+    "accuracy": 0.9626405354564942,
+    "f1_macro": 0.9458457254919643,
+    "f1_weighted": 0.9630139000456507,
+    "classification_report": {
+      "negative": {
+        "precision": 0.8907990779869381,
+        "recall": 0.9420069063579118,
+        "f1-score": 0.9156876295784382,
+        "support": 9846.0
+      },
+      "positive": {
+        "precision": 0.9838271115391152,
+        "recall": 0.9683039696699376,
+        "f1-score": 0.9760038214054905,
+        "support": 35872.0
+      },
+      "accuracy": 0.9626405354564942,
+      "macro avg": {
+        "precision": 0.9373130947630266,
+        "recall": 0.9551554380139247,
+        "f1-score": 0.9458457254919643,
+        "support": 45718.0
+      },
+      "weighted avg": {
+        "precision": 0.9637922452204937,
+        "recall": 0.9626405354564942,
+        "f1-score": 0.9630139000456507,
+        "support": 45718.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        9275,
+        571
+      ],
+      [
+        1137,
+        34735
+      ]
+    ],
+    "inference_seconds": 1.1635569312242093,
+    "inference_examples_per_sec": 39291.58838141153,
+    "inference_ms_per_review": 0.02545073999790475,
+    "model_size_mb": 4.546521186828613,
+    "peak_gpu_memory_mb": null
+  },
+  "model_path": "C:\\Users\\bbsch\\Desktop\\CS345-results-transfer\\models\\tfidf_logreg_full\\model.joblib",
+  "model_size_mb": 4.546521186828613,
+  "train_runtime_seconds": 23.99320880000596,
+  "peak_gpu_memory_mb": null,
+  "n_train": 365737,
+  "n_test": 45718,
+  "train_size_requested": null
+}
