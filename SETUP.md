@@ -100,15 +100,15 @@ Dataset citation (required in your report):
 
 ## 7. Disk / time expectations (plan for these)
 
-| Item | Rough size / time |
-| --- | --- |
-| Raw jsonl.gz | hundreds of MB (compressed) |
-| Processed CSVs (~50k sample) | tens of MB |
-| RoBERTa checkpoints | several GB under `models/` |
-| DistilBERT checkpoints | smaller than RoBERTa |
-| Baseline train on 50k | minutes on CPU |
-| RoBERTa 2–3 epochs on 50k | often tens of minutes on 4060 Ti |
-| Full 494k fine-tune | much longer; only if pilot + 50k succeed |
+| Item                         | Rough size / time                        |
+| ---------------------------- | ---------------------------------------- |
+| Raw jsonl.gz                 | hundreds of MB (compressed)              |
+| Processed CSVs (~50k sample) | tens of MB                               |
+| RoBERTa checkpoints          | several GB under `models/`               |
+| DistilBERT checkpoints       | smaller than RoBERTa                     |
+| Baseline train on 50k        | minutes on CPU                           |
+| RoBERTa 2–3 epochs on 50k    | often tens of minutes on 4060 Ti         |
+| Full 494k fine-tune          | much longer; only if pilot + 50k succeed |
 
 ## 8. Run order (after setup)
 
@@ -142,26 +142,3 @@ Inference smoke test:
 ```powershell
 python -m amazon_sentiment.predict --text "Great vitamins. Helped my energy without stomach issues."
 ```
-
-## 9. GitHub (manual)
-
-Repo remote already points at `SGBooky/CS345-Final-Project`. After the scaffold is committed:
-
-```powershell
-git add .
-git commit -m "Scaffold CS345 Amazon sentiment classification project"
-git push -u origin main
-```
-
-Do **not** commit `data/raw/*`, large checkpoints, or `.venv/` (already gitignored).
-
-## 10. Course deliverables you still write yourself
-
-The repo automates experiments; you still need to produce:
-
-- Final report / presentation slides per CS345 rubric
-- Discussion answering the research question (accuracy vs compute for transformers)
-- Screenshots / tables from `outputs/metrics` and `outputs/figures`
-- Proper dataset + model citations
-
-Proposal PDF is saved at `docs/project_proposal.pdf`.

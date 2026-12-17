@@ -13,21 +13,21 @@ Do transformer-based models improve sentiment classification enough to justify t
 Amazon Reviews **2023** category **`Health_and_Personal_Care`** (~494,100 reviews).  
 **Binary** labels from star ratings (3-star reviews discarded per course mandate):
 
-| Stars | Label | Class |
-| --- | --- | --- |
-| 1–2 | 0 | negative |
-| 4–5 | 1 | positive |
+| Stars | Label | Class    |
+| ----- | ----- | -------- |
+| 1–2   | 0     | negative |
+| 4–5   | 1     | positive |
 
 Inputs: review **title + text**. Splits: **80% / 10% / 10%** train/val/test (stratified).  
 Split first, then optionally downsample **train** for transformer-matched LogReg runs (test never changes).
 
 ## Models
 
-| Model | Role |
-| --- | --- |
+| Model                        | Role                                                         |
+| ---------------------------- | ------------------------------------------------------------ |
 | TF-IDF + Logistic Regression | Required baseline (joint `GridSearchCV`, `scoring=f1_macro`) |
-| RoBERTa-base | Required advanced model |
-| DistilBERT | Optional cheaper transformer |
+| RoBERTa-base                 | Required advanced model                                      |
+| DistilBERT                   | Optional cheaper transformer                                 |
 
 Baseline cost comparison: train on **full train split** and on a **small train subsample** (same held-out test).
 
@@ -72,5 +72,5 @@ docs/project_proposal.pdf     # submitted proposal
 
 ## Hardware note
 
-Proposal settings assume an **RTX 4060 Ti 16 GB / 64 GB RAM** machine for transformers: max length 256, batch 8–16, grad accumulation 2–4, LR 1e-5–2e-5, 2–3 epochs.  
+Proposal settings assume an **RTX 4060ti 16 GB / 64 GB RAM** machine for transformers: max length 256, batch 8–16, grad accumulation 2–4, LR 1e-5–2e-5, 2–3 epochs.  
 TF-IDF + LogReg runs on **CPU** (full data + GridSearchCV is fine). Start transformers with a **5k pilot**, then **~50k**, then scale if feasible.
